@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri Yours - Agricultural Solutions</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .loading-container {
+            text-align: center;
+            animation: fadeInScale 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 90%;
+            padding: 2rem;
+        }
+        
+        .logo {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            transform: translateY(-20px);
+            animation: slideDown 1s ease-out 0.5s both;
+        }
+        
+        .tagline {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s both;
+            line-height: 1.4;
+        }
+        
+        .loading-spinner {
+            width: clamp(40px, 8vw, 60px);
+            height: clamp(40px, 8vw, 60px);
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite, pulse 2s ease-in-out infinite alternate;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .loading-text {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            max-width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            margin: 1rem auto;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            animation: fillProgress 2s ease-in-out;
+            transform-origin: left;
+        }
+        
+        /* Floating particles animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: floatUp 6s linear infinite;
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; width: 8px; height: 8px; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; width: 12px; height: 12px; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; width: 6px; height: 6px; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 0.5s; width: 10px; height: 10px; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 1.5s; width: 8px; height: 8px; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 2.5s; width: 14px; height: 14px; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 0.8s; width: 6px; height: 6px; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 3s; width: 10px; height: 10px; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1.2s; width: 8px; height: 8px; }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInScale {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.8) translateY(40px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        @keyframes slideDown {
+            0% { 
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            100% { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            0% { 
+                opacity: 0; 
+                transform: translateY(20px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes fillProgress {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .loading-container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                margin-bottom: 0.5rem;
+            }
+            
+            .tagline {
+                margin-bottom: 1.5rem;
+                padding: 0 1rem;
+            }
+        }
+        
+        /* Loading message variations */
+        .loading-messages {
+            height: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .loading-message {
+            opacity: 0;
+            animation: cycleMessages 6s ease-in-out infinite;
+        }
+        
+        .loading-message:nth-child(2) { animation-delay: 2s; }
+        .loading-message:nth-child(3) { animation-delay: 4s; }
+        
+        @keyframes cycleMessages {
+            0%, 85% { opacity: 0; transform: translateY(20px); }
+            15%, 75% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fagriyours7844back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="loading-container">
+        <div class="logo">🌾 Agri Yours</div>
+        <div class="tagline">Your Premium Agricultural Partner</div>
+        <div class="loading-spinner"></div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="loading-messages">
+            <div class="loading-message loading-text">Loading your agricultural solutions...</div>
+            <div class="loading-message loading-text">Connecting with fresh farms...</div>
+            <div class="loading-message loading-text">Preparing the best for you...</div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamic loading with progress simulation
+        let progress = 0;
+        const progressBar = document.querySelector('.progress-fill');
+        
+        const updateProgress = () => {
+            progress += Math.random() * 15;
+            if (progress >= 100) {
+                progress = 100;
+                setTimeout(() => {
+                    document.body.style.animation = 'fadeOut 0.5s ease-in-out';
+                    setTimeout(() => {
+                        window.location.href = 'pages/homepage.html';
+                    }, 500);
+                }, 500);
+            }
+            progressBar.style.transform = `scaleX(${progress / 100})`;
+        };
+        
+        // Simulate loading progress
+        const progressInterval = setInterval(() => {
+            updateProgress();
+            if (progress >= 100) {
+                clearInterval(progressInterval);
+            }
+        }, 200);
+        
+        // Ensure redirect after maximum time
+        setTimeout(() => {
+            if (progress < 100) {
+                progress = 100;
+                progressBar.style.transform = 'scaleX(1)';
+                setTimeout(() => {
+                    document.body.style.animation = 'fadeOut 0.5s ease-in-out';
+                    setTimeout(() => {
+                        window.location.href = 'pages/homepage.html';
+                    }, 500);
+                }, 300);
+            }
+        }, 3000);
+        
+        // Add click to skip
+        document.addEventListener('click', () => {
+            if (progress < 100) {
+                progress = 100;
+                progressBar.style.transform = 'scaleX(1)';
+                document.body.style.animation = 'fadeOut 0.5s ease-in-out';
+                setTimeout(() => {
+                    window.location.href = 'pages/homepage.html';
+                }, 500);
+            }
+        });
+    </script>
+    
+    <style>
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+    </style>
+<script id="dhws-dataInjector" src="/public/dhws-data-injector.js"></script>
+</body>
+</html>
